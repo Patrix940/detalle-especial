@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ✨</title>
+    <!-- Fuente tierna desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Librería para lluvia de corazones/estrellas -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- PANTALLA 1: EL SOBRE INICIAL -->
+    <div id="pantalla-inicio" class="pantalla activa">
+        <div class="sobre-contenedor" onclick="abrirRegalo()">
+            <img src="assets/chiikawa.png" alt="Chiikawa" class="personaje-rebote">
+            <div class="sobre">
+                <div class="tapa"></div>
+                <div class="carta-preview">💌 Toca para abrir</div>
+            </div>
+            <p class="texto-parpadeo">¡Tengo algo para ti! Haz clic en el sobre ✨</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: CONTENIDO PRINCIPAL -->
+    <div id="pantalla-principal" class="pantalla oculta">
+        
+        <!-- Personajes flotando en las esquinas (Easter Eggs clicables) -->
+        <img src="assets/hachiware.png" alt="Hachiware" class="flotante esquina-izq" onclick="lanzarMagia('¡Eres lo máximo! 💙')">
+        <img src="assets/usagi.png" alt="Usagi" class="flotante esquina-der" onclick="lanzarMagia('¡Yaha! ✨💛')">
+        <div class="sticker-pato" onclick="lanzarMagia('Este patito te manda un abrazo 🦆💛')">🦆</div>
+
+        <!-- Botones de navegación arriba -->
+        <nav class="menu-pestanas">
+            <button class="btn-tab activo" onclick="mostrarSeccion('libro')">📖 Nuestro Libro</button>
+            <button class="btn-tab" onclick="mostrarSeccion('musica')">🎵 Canciones que me recuerdan a ti</button>
+        </nav>
+
+        <!-- SECCIÓN A: EL LIBRO INTERACTIVO -->
+        <section id="seccion-libro" class="contenido-seccion">
+            <div class="libro">
+                <!-- Página 1 -->
+                <div class="pagina activa" id="pag-1">
+                    <h2>Capítulo 1: Tú y yo ✨</h2>
+                    <div class="marco-foto">
+                        <img src="assets/foto1.jpg" alt="Foto 1" onerror="this.src='https://via.placeholder.com/250x180/ffd1dc/ffffff?text=Foto+1'">
+                    </div>
+                    <p class="texto-animado">Hice este rinconcito pensando en ti, lleno de cositas que me representan para que siempre me tengas presente.</p>
+                </div>
+
+                <!-- Página 2 -->
+                <div class="pagina" id="pag-2">
+                    <h2>Capítulo 2: Momentos ☁️</h2>
+                    <div class="marco-foto">
+                        <img src="assets/foto2.jpg" alt="Foto 2" onerror="this.src='https://via.placeholder.com/250x180/bae1ff/ffffff?text=Foto+2'">
+                    </div>
+                    <p class="texto-animado">Cada vez que hablamos o compartimos tiempo juntos, todo se siente mucho más bonito y divertido.</p>
+                </div>
+
+                <!-- Página 3 -->
+                <div class="pagina" id="pag-3">
+                    <h2>Capítulo 3: Para siempre 🍓</h2>
+                    <div class="marco-foto">
+                        <img src="assets/foto3.jpg" alt="Foto 3" onerror="this.src='https://via.placeholder.com/250x180/ffffba/ffffff?text=Foto+3'">
+                    </div>
+                    <p class="texto-animado">Gracias por ser tan especial. ¡Toca los dibujitos de las esquinas para ver sorpresas!</p>
+                </div>
+            </div>
+
+            <!-- Controles del libro -->
+            <div class="controles-libro">
+                <button onclick="cambiarPagina(-1)">⬅️ Anterior</button>
+                <span id="indicador-pagina">1 / 3</span>
+                <button onclick="cambiarPagina(1)">Siguiente ➡️</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN B: REPRODUCTOR DE CANCIONES -->
+        <section id="seccion-musica" class="contenido-seccion oculta">
+            <div class="reproductor-kawaii">
+                <div class="vinilo-contenedor">
+                    <div id="disco-vinilo" class="vinilo">
+                        <div class="centro-vinilo">💖</div>
+                    </div>
+                </div>
+                <h3 id="titulo-cancion">Selecciona una canción</h3>
+                <p id="dedicatoria-cancion" class="dedicatoria">Haz clic en una canción de la lista para escucharla</p>
+                
+                <div class="lista-canciones">
+                    <button class="btn-cancion" onclick="reproducirCancion('assets/cancion1.mp3', 'Canción 1 - Especial', 'Porque desde que la escucho, automáticamente pienso en tu sonrisa.')">
+                        ▶️ 1. Nuestra melodía
+                    </button>
+                    <button class="btn-cancion" onclick="reproducirCancion('assets/cancion2.mp3', 'Canción 2 - Favorita', 'Esta tiene toda la vibra de los momentos lindos que pasamos.')">
+                        ▶️ 2. Para ti
+                    </button>
+                </div>
+
+                <button class="btn-pausa" onclick="pausarMusica()">⏸️ Pausar música</button>
+            </div>
+        </section>
+
+        <!-- Mensaje flotante dinámico para los Easter Eggs -->
+        <div id="toast-mensaje" class="toast oculto"></div>
+    </div>
+
+    <!-- Etiqueta de audio oculta -->
+    <audio id="reproductor-audio" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

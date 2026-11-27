@@ -1,0 +1,324 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', sans-serif;
+}
+
+body {
+    background-color: #fff5f7;
+    background-image: radial-gradient(#ffc2d1 2px, transparent 2px);
+    background-size: 30px 30px;
+    color: #5a4a4e;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pantalla {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.6s ease;
+}
+
+.oculta {
+    display: none !important;
+}
+
+/* --- PANTALLA 1: SOBRE --- */
+.sobre-contenedor {
+    text-align: center;
+    cursor: pointer;
+}
+
+.personaje-rebote {
+    width: 120px;
+    animation: rebotar 1.5s infinite ease-in-out;
+    margin-bottom: -15px;
+    position: relative;
+    z-index: 2;
+}
+
+.sobre {
+    width: 260px;
+    height: 160px;
+    background: #ffb3c6;
+    border-radius: 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(255, 143, 171, 0.4);
+    transition: transform 0.3s;
+}
+
+.sobre:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.carta-preview {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #ff4d6d;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.texto-parpadeo {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #ff4d6d;
+    animation: latido 1.5s infinite;
+}
+
+/* --- PERSONAJES FLOTANTES Y STICKERS --- */
+.flotante {
+    position: fixed;
+    width: 95px;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+.flotante:hover {
+    transform: scale(1.2);
+}
+
+.esquina-izq { bottom: 20px; left: 20px; }
+.esquina-der { bottom: 20px; right: 20px; animation-delay: 1.5s; }
+
+.sticker-pato {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    animation: rebotar 2s infinite;
+    user-select: none;
+}
+
+/* --- MENÚ PESTAÑAS --- */
+.menu-pestanas {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    z-index: 5;
+}
+
+.btn-tab {
+    background: white;
+    border: 3px solid #ffb3c6;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ff4d6d;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-tab.activo, .btn-tab:hover {
+    background: #ff8fab;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* --- EL LIBRO --- */
+.libro {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    min-height: 430px;
+    border-radius: 20px;
+    border: 4px solid #ffc2d1;
+    box-shadow: 10px 10px 0px #ffb3c6;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+.pagina {
+    display: none;
+    animation: aparecerPagina 0.5s ease;
+}
+
+.pagina.activa {
+    display: block;
+}
+
+.pagina h2 {
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+
+.marco-foto {
+    background: #fff0f3;
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px dashed #ff8fab;
+    margin-bottom: 15px;
+}
+
+.marco-foto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.texto-animado {
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.controles-libro {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.controles-libro button {
+    background: #ff8fab;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.controles-libro button:hover {
+    transform: scale(1.08);
+    background: #ff4d6d;
+}
+
+/* --- REPRODUCTOR DE MÚSICA --- */
+.reproductor-kawaii {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 25px;
+    border: 4px solid #bde0fe;
+    box-shadow: 10px 10px 0px #a2d2ff;
+    text-align: center;
+}
+
+.vinilo {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #333 60%, #111 100%);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid #ffc8dd;
+}
+
+.vinilo.girando {
+    animation: girarDisco 4s linear infinite;
+}
+
+.centro-vinilo {
+    width: 45px;
+    height: 45px;
+    background: #ffafcc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.dedicatoria {
+    font-style: italic;
+    color: #777;
+    margin: 10px 0 20px;
+    min-height: 45px;
+}
+
+.lista-canciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-cancion {
+    background: #f0f8ff;
+    border: 2px solid #a2d2ff;
+    padding: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #3a86ff;
+    transition: 0.2s;
+}
+
+.btn-cancion:hover {
+    background: #a2d2ff;
+    color: white;
+}
+
+.btn-pausa {
+    background: #ffccd5;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #c9184a;
+    font-weight: 600;
+}
+
+/* --- TOAST FLOTANTE --- */
+.toast {
+    position: fixed;
+    top: 80px;
+    background: #ff4d6d;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    z-index: 100;
+    animation: aparecerPagina 0.3s ease;
+}
+
+/* --- KEYFRAMES (MOVIMIENTO) --- */
+@keyframes rebotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes girarDisco {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes aparecerPagina {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
