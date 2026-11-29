@@ -1,4 +1,4 @@
-const LINK_CANVA = "https://canva.link/pk2lpzmj57zbtoi";
+const LINK_CANVA = "https://walrus-kjd9v1.my.canva.site/";
 
 const audio = document.getElementById("reproductor-audio");
 
